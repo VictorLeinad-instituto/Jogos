@@ -2,7 +2,7 @@
 
 Jogo #1 · Módulo 4 do ame sua mente na escola, **criado do zero** em 2026-11-16. Repositório: VictorLeinad-instituto/Jogos (pasta `super-liga-da-empatia/`).
 Fontes: material impresso `~/Downloads/Super Liga da Empatia.pdf` (arte, cartela 1–60, superpoderes) e o documento revisado `~/Downloads/Super_Liga_da_Empatia.docx` (modos, instruções, tabela de desbloqueio e os 20 dilemas reescritos).
-Versão com sala e QR code: **repositório separado** `../../super-liga-da-empatia-sala` (mesmo `main.js`/`data.js`/`intro*.js`/`style.css`; mudou aqui, copiar lá).
+Versão com sala e QR code: **repositório separado** (`super-liga-da-empatia`, organização amesuamente, deploy no Coolify). Desde 2026-12-14 `js/main.js`, `js/avatares.js`, `css/style.css` e `css/mesa.css` daqui vêm de lá; mudou lá, copiar aqui. Diferenças que **ficam só aqui**: dados só na sessão (`sessionStorage` no lugar de `localStorage`), CSP no `index.html`, fontes locais (`css/fontes.css`), modo "Sem pontuação" em `data.js`, `js/menu-celular.js` externo e `limpar-armazenamento.js`; e **sem** QR code, `sala-ponte.js` nem `controle.html`.
 Mesma arquitetura do Tomada de decisão (`../tomada-de-decisao`): `main.js` com ganchos `window.ASM` para a sala.
 
 ## Stack
@@ -28,3 +28,13 @@ Mesma arquitetura do Tomada de decisão (`../tomada-de-decisao`): `main.js` com 
 ## Estado atual (2026-11-16)
 - Testado no preview: capa, partida cooperativa completa (6 cartas, superpoderes, fim), competitivo (empate), sem pontuação, galeria, celular 375×812 e 1280×780.
 - Não testado em iPhone de verdade.
+
+## Jogo atual, igual ao da sala (2026-12-14)
+- Mesa com **tabuleiro de 60 casas em serpentina** (casa "Início" e última casa só "Fim", sem número), superpoder a cada 5 pontos. Layout em `css/mesa.css`; lógica em `js/main.js` (`construirTabuleiro`, `atualizarTabuleiro`, `puxar`).
+- **Modo cooperativo: uma moeda dourada (★) só** anda pelo tabuleiro, representando a liga (com 10 pessoas não cabem 10 peões numa casa). No competitivo cada pessoa tem o próprio peão com o avatar.
+- Fase `monte` antes de `ler`: toque no monte para puxar a carta. As alternativas mudam de ordem a cada carta (`sortearAlternativas`).
+- **Revelação mostra só os pontos** (explosão rosa centralizada) e o painel de baixo; a carta, a conversa e o aviso de Atenção somem (`so-pontos` / `carta-ida`). Superpoderes continuam na janela própria.
+- Celular em pé: carta em largura quase total (zoom mínimo 0,78; o painel rola), aviso de Atenção recolhível ("toque para ler") **acima** da carta, tabuleiro maior (reserva de 262 px) e montes/peões menores. Computador: aviso aberto.
+- Capa: sem Tuto nem faixa roxa no celular deitado; em altura ≤ 340 px (ex.: 568×320) tudo compacto para caber sem rolar. Abaixo de 640 px de largura a capa rola.
+- Configuração: Pessoas / Quantas cartas / Modo em **fileira única que rola para o lado**, com barra cinza grossa e arrastável; botões menores.
+- Testado (jogada completa com 6 pessoas): 360×800, 568×320, 582×409, 844×390, 768×1024, 1366×768. Não testado: celular de verdade, modos competitivo e sem pontuação, janelas de configuração e regras nos tamanhos pequenos.
